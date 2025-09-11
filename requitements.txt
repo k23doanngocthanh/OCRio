@@ -1,0 +1,12 @@
+ultralytics
+fastapi
+werkzeug
+uvicorn
+python-multipart
+opencv-python
+
+
+pyclipper
+shapely
+onnxruntime
+easyocr
