@@ -1,12 +1,12 @@
-ultralytics
 fastapi
-werkzeug
 uvicorn
 python-multipart
 opencv-python
+numpy
+paddleocr>=3.7.0
+paddlepaddle>=3.0.0
+paddlex>=3.0.3
+onnxruntime>=1.20.0
 
-
-pyclipper
-shapely
-onnxruntime
-easyocr
+# Optional for NVIDIA CUDA environments; install instead of onnxruntime:
+# onnxruntime-gpu>=1.20.0
