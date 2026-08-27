@@ -89,6 +89,8 @@ Response có dạng:
 | `FORMULA_MODEL_DIR` | rỗng | Thư mục model local, nếu có |
 | `LAYOUT_MIN_SCORE` | `0.25` | Ngưỡng chọn vùng layout để tìm công thức |
 | `FORMULA_MIN_SCORE` | `0.0` | Ngưỡng confidence formula nếu model trả score |
+| `OCR_ONNX_FALLBACK` | `true` | Tự động dùng Paddle static nếu model không có package ONNX |
+| `OCR_CPU_THREADS` | `4` | Số thread khi fallback sang Paddle CPU |
 
 Ví dụ:
 
@@ -134,7 +136,7 @@ Chạy trực tiếp trên một ảnh thay vì qua HTTP:
 PYTHONPATH=. python scripts/run_simple_pipeline.py /path/to/document.png --output result.json
 ```
 
-Lưu ý quan trọng: tài liệu PP-StructureV3 có ví dụ `engine=onnxruntime` nhưng đồng thời ghi rõ formula recognition cần tắt trong cấu hình ONNX hiện tại. Vì vậy cấu hình trên là **hybrid ONNX/Paddle**, không giả vờ rằng formula đã chạy được bằng ONNX khi chưa có model/backend tương thích.
+Lưu ý quan trọng: tài liệu PP-StructureV3 có ví dụ `engine=onnxruntime` nhưng đồng thời ghi rõ formula recognition cần tắt trong cấu hình ONNX hiện tại. Ngoài ra, không phải model layout nào cũng có package ONNX chính thức; pipeline phát hiện lỗi `does not provide a 'onnx' package` và tự fallback module đó sang Paddle static khi `OCR_ONNX_FALLBACK=true`. Trường `resolved_engines` trong JSON cho biết engine thực tế của từng module. Vì vậy cấu hình trên là **hybrid ONNX/Paddle**, không giả vờ rằng formula hoặc layout luôn chạy được bằng ONNX khi model/backend tương ứng chưa tồn tại.
 
 ## Ghi chú triển khai
 
